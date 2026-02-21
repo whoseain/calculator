@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Docker Calculator</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 50px; }
+        input { padding: 8px; margin: 5px; }
+        button { padding: 8px 15px; margin: 5px; cursor: pointer; }
+        h1 { color: #333; }
+    </style>
+</head>
+<body>
+
+<h1>Docker Calculator</h1>
+
+<input type="number" id="a" placeholder="Enter A">
+<input type="number" id="b" placeholder="Enter B">
+<br>
+
+<button onclick="calculate('add')">Add</button>
+<button onclick="calculate('sub')">Subtract</button>
+<button onclick="calculate('mul')">Multiply</button>
+<button onclick="calculate('div')">Divide</button>
+
+<h2 id="result"></h2>
+
+<script>
+async function calculate(operation) {
+    const a = document.getElementById("a").value;
+    const b = document.getElementById("b").value;
+
+    const res = await fetch(`/${operation}?a=${a}&b=${b}`);
+    const data = await res.json();
+
+    document.getElementById("result").innerText = "Result: " + data.result;
+}
+</script>
+
+</body>
+</html>
